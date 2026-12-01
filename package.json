@@ -1,0 +1,21 @@
+{
+  "name": "ai-relearn-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "audit:layout": "node scripts/label-audit.mjs",
+    "audit:layout:mobile": "node scripts/label-audit-mobile.mjs",
+    "preview:lan": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1",
+    "vite": "5.4.11"
+  }
+}

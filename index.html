@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 脉络 · 手绘实验室</title>
+    <meta name="description" content="从反向传播到大模型再到 agent：可交互的三维复习教程" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4eddd'/%3E%3Ccircle cx='16' cy='16' r='14' fill='%232b2723'/%3E%3Cg stroke='%23fbf7ec' stroke-width='2.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M16 24 C15.6 18 16.4 13.5 16 9.5'/%3E%3Cpath d='M16 18.5 C14.2 16 12.4 13.6 10.8 11.4'/%3E%3Cpath d='M16 18.5 C17.8 16 19.6 13.6 21.2 11.4'/%3E%3C/g%3E%3Cg fill='%23fbf7ec'%3E%3Ccircle cx='16' cy='8.6' r='2.2'/%3E%3Ccircle cx='10.3' cy='10.6' r='1.9'/%3E%3Ccircle cx='21.7' cy='10.6' r='1.9'/%3E%3C/g%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <g stroke="#fbf7ec" stroke-width="2.1" stroke-linecap="round">
+              <path d="M12 18.2 C11.7 14 12.3 10.4 12 7.4" />
+              <path d="M12 14.6 C10.7 12.6 9.3 10.8 8.1 9.2" />
+              <path d="M12 14.6 C13.3 12.6 14.7 10.8 15.9 9.2" />
+            </g>
+            <g fill="#fbf7ec">
+              <circle cx="12" cy="6.3" r="2.05" />
+              <circle cx="7.6" cy="8.4" r="1.65" />
+              <circle cx="16.4" cy="8.4" r="1.65" />
+              <circle cx="12" cy="19.3" r="1.55" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>AI 脉络</h1>
+          <p>手绘实验室 · 从反向传播到 agent</p>
+        </div>
+      </div>
+      <div class="crumb">
+        <span class="crumb-track" id="crumb-track">轨道 B · 大模型</span>
+        <h2 id="crumb-title">Self-Attention 的几何</h2>
+      </div>
+      <nav class="pager">
+        <button class="btn ghost" id="prev" title="上一章">← 上一章</button>
+        <span class="pager-count" id="progress">03 / 13</span>
+        <button class="btn ghost" id="next" title="下一章">下一章 →</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>章节地图</span>
+          <span class="sidebar-meta" id="visited">0 / 13 已看</span>
+        </div>
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="搜索章节（/）" autocomplete="off" spellcheck="false" />
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <label class="chapter-jump-wrap">
+          <span class="chapter-jump-label">跳转</span>
+          <select id="chapter-jump" class="chapter-jump" aria-label="跳转章节"></select>
+        </label>
+        <div id="chapter-tree" class="chapter-tree"></div>
+        <div class="sidebar-foot">
+          <span>拖拽旋转 · 滚轮缩放</span>
+          <a class="foot-link" href="./notice.html">版权 / 免责</a>
+          <button class="btn tiny" id="reset-view">重置视角</button>
+        </div>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage-head">
+          <span class="kicker" id="scene-kicker">B1 · 2017</span>
+          <h3 id="scene-title" aria-live="polite"></h3>
+          <p id="scene-sub"></p>
+        </div>
+        <div class="stage" id="stage" role="region" aria-label="三维图解舞台">
+          <div class="stage-loading" id="stage-loading" hidden>载入场景…</div>
+          <div class="stage-hover" id="stage-hover"></div>
+          <div class="wip-badge" id="wip-badge" hidden>图纸施工中 · 文字部分已就绪</div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="controls" id="controls"></div>
+      </section>
+
+      <aside class="panel" id="panel"></aside>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
