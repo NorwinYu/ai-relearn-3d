@@ -65,7 +65,6 @@ const SCENE_LOADERS = {
   rlalgo: () => import('./chapters/rlalgo.js'),
   safety: () => import('./chapters/safety.js'),
   speech: () => import('./chapters/speech.js'),
-  video: () => import('./chapters/video.js'),
   mlbasics: () => import('./chapters/mlbasics.js'),
   trees: () => import('./chapters/trees.js'),
   recsys: () => import('./chapters/recsys.js'),
