@@ -40,6 +40,9 @@ import { ABTEST_CHAPTERS } from './chapters.abtest.js';
 import { MMRAG_CHAPTERS } from './chapters.mmrag.js';
 import { DECISION_CHAPTERS } from './chapters.decision.js';
 import { CUA2_CHAPTERS } from './chapters.cua2.js';
+import { CAUSAL_CHAPTERS } from './chapters.causal.js';
+import { DISTILL_CHAPTERS } from './chapters.distill.js';
+import { ORCH_CHAPTERS } from './chapters.orchestration.js';
 
 export const TRACKS = [
   { id: '0', name: '入口', hint: '先看全貌' },
@@ -65,7 +68,7 @@ const RAW_CHAPTERS = [
       '深度学习史不是一条平滑上升的曲线，而是几次<em>表示方式</em>的更换：手工特征 → 分布式表示 → 序列状态 → 注意力 → 规模 → 对齐 → 推理时算力。看懂每次「为什么必须换」，比记住年份有用。',
     numbers: [
       { v: '22', l: '历史节点' },
-      { v: '38', l: 'Agent 章节' },
+      { v: '39', l: 'Agent 章节' },
       { v: '13', l: '基建章节' },
       { v: '1986', l: '反向传播' },
       { v: '2012', l: 'AlexNet' },
@@ -75,7 +78,7 @@ const RAW_CHAPTERS = [
       { v: '2025', l: '推理模型 + Agent' },
     ],
     mechanism: [
-      '四个视图：历史主线（A/B 按年份）、Agent 工程（C 41 章 13 组）、基建（D 13 章 5 组）、经典 ML（E 4 章）。',
+      '四个视图：历史主线（A/B 按年份）、Agent 工程（C 42 章 13 组）、基建（D 13 章 5 组）、经典 ML 与因果（E 5 章）。',
       '1943–1969：从阈值神经元到感知机。单层线性模型的边界被 XOR 击穿，神经网络第一次入冬。',
       '1986：反向传播让多层网络可训练，「表示」可以由数据自己学出来。',
       '2012：AlexNet 用 GPU + 120 万张图证明——规模本身就是方法。',
@@ -1455,6 +1458,24 @@ final = Counter(answers).most_common(1)[0][0]
       '终止条件必须显式：给出最终答案、达到步数上限、预算耗尽、或需要人类确认。没有终止条件的循环就是烧钱。',
       '失败是常态：参数解析失败要重试，工具报错要换路径，信息不足要澄清。健壮的 agent 把错误当成 Observation 喂回去。',
     ],
+    deep: [
+      {
+        q: '循环真正的退出信号是什么？四类终止条件怎么排优先级？',
+        a: '最常用的<b>语义退出</b>是“这一轮模型不再返回 tool_calls”——它意味着模型认为可以作答了。但它只是必要条件、不是充分条件：模型可能过早收敛，也可能空转。所以工程上排三层：① 语义退出（无工具调用 → 取 content）；② <b>硬护栏</b>（步数上限、token/金额预算、单步与整轮超时、外部取消信号）；③ <b>事后判定</b>（结果是否通过校验，不通过就带着错误再问一轮）。硬护栏要在每步<b>之前</b>检查——放到之后，超预算的那一步已经付过钱了。',
+      },
+      {
+        q: '步数耗尽但模型还在调工具，怎么办？',
+        a: '直接抛“超过步数”会让上游拿到空结果，看起来像“模型什么都没输出”。更稳的是<b>强制收尾</b>：禁用工具再请求一次（tools=[]），提示里明确“不要再调用工具，直接给最终答案”。注意这一步仍是一次真实调用，要计入预算与超时；若预算已耗尽就不该再发。还要把“这次是被强制收尾的”作为状态返回给上层——<b>降级必须可见</b>，否则报告里会出现“看起来正常、其实是兜底”的结论。',
+      },
+      {
+        q: '为什么只检测“完全相同的工具调用”不够？',
+        a: '因为死循环不长一个样子：模型会换关键词再查一次（search("A") → search("A ") → search(" A")）、换一个相邻参数、或者换另一个工具拿同样的信息。按 (name, args) 精确比对的计数器只能挡住最笨的那种。更有效的是<b>进展检测</b>：每步结束后比较“上下文有没有获得新东西”——引用集合是否新增、工具是否返回了新实体、状态字段是否变化。连续 N 步零新增就判定 stalled，先注入一条提示让它基于现有信息作答，再犯才强制结束。',
+      },
+      {
+        q: '超时之后后台还在跑，算 bug 吗？',
+        a: '算，但很常见。如果只在响应侧做 Promise.race 超时，异常抛出后那个 run 并不会自动停止：它继续花 token、继续写库，甚至在用户已经重试之后才落库，导致“结果突然变了”。正确做法是给运行传一个 AbortSignal，超时时 abort，让循环内部每一步检查 signal.aborted 并抛出；同时把中断原因（timeout / cancelled / budget）写进状态，不要都归成 failed——不同原因对应完全不同的重试与告警策略。',
+      },
+    ],
     agent: {
       title: '和 agent 的关系',
       body: '这就是你的日常工作：90% 的工程量在工具定义、错误处理、上下文预算与评估集，而不是 prompt 里那句「你是一个专家」。把循环画出来，你就知道该在哪一层加日志、加断点、加人工确认。',
@@ -1575,7 +1596,7 @@ store.merge_similar(threshold=0.9)           # 定期合并同主题
 export const chapterById = (id) => CHAPTERS.find((c) => c.id === id);
 export const chapterIndex = (id) => CHAPTERS.findIndex((c) => c.id === id);
 
-RAW_CHAPTERS.push(...AGENT_CHAPTERS, ...AGENT_CHAPTERS_2, ...AGENT_CHAPTERS_3, ...INFRA_CHAPTERS, ...EXTRA_CHAPTERS, ...ML_CHAPTERS, ...MODEL_CHAPTERS, ...GEN_CHAPTERS, ...EXTRA2_CHAPTERS, ...EXTRA3_CHAPTERS, ...EXTRA4_CHAPTERS, ...EXTRA5_CHAPTERS, ...CODING_CHAPTERS, ...ABTEST_CHAPTERS, ...MMRAG_CHAPTERS, ...DECISION_CHAPTERS, ...CUA2_CHAPTERS);
+RAW_CHAPTERS.push(...AGENT_CHAPTERS, ...AGENT_CHAPTERS_2, ...AGENT_CHAPTERS_3, ...INFRA_CHAPTERS, ...EXTRA_CHAPTERS, ...ML_CHAPTERS, ...MODEL_CHAPTERS, ...GEN_CHAPTERS, ...EXTRA2_CHAPTERS, ...EXTRA3_CHAPTERS, ...EXTRA4_CHAPTERS, ...EXTRA5_CHAPTERS, ...CODING_CHAPTERS, ...ABTEST_CHAPTERS, ...MMRAG_CHAPTERS, ...DECISION_CHAPTERS, ...CUA2_CHAPTERS, ...CAUSAL_CHAPTERS, ...DISTILL_CHAPTERS, ...ORCH_CHAPTERS);
 
 /* 深度层：按 id 挂到章节上（追问 / 推导 / 数值题 / 对比 / 复盘） */
 const ALL_DEEP = {};

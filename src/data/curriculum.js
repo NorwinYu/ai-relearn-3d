@@ -25,7 +25,7 @@ export const CURRICULUM = [
   {
     track: 'C',
     groups: [
-      { label: '模型与适配', ids: ['decoding', 'reasoning', 'posttrain', 'agenttrain', 'peft'] },
+      { label: '模型与适配', ids: ['decoding', 'reasoning', 'posttrain', 'agenttrain', 'peft', 'distill'] },
       { label: 'Agent 核心', ids: ['patterns', 'agent', 'tools', 'context', 'memory', 'planning'] },
       { label: '协作与接入', ids: ['multiagent', 'debate', 'protocols', 'sandbox', 'cua'] },
       { label: '知识与检索', ids: ['rag', 'ragops', 'graphrag'] },
@@ -38,6 +38,7 @@ export const CURRICULUM = [
       { label: '多模态文档', ids: ['mmrag'] },
       { label: '决策模型', ids: ['jev'] },
       { label: 'Computer Use', ids: ['cuaground', 'cuaeval'] },
+      { label: '编排运行时', ids: ['orchestration'] },
     ],
   },
   {
@@ -54,7 +55,7 @@ export const CURRICULUM = [
     track: 'E',
     groups: [
       { label: '基础与模型', ids: ['mlbasics', 'trees'] },
-      { label: '应用', ids: ['recsys', 'timeseries'] },
+      { label: '应用', ids: ['recsys', 'timeseries', 'causal'] },
     ],
   },
 ];
@@ -143,4 +144,7 @@ export const SHORT = {
   jev: '决策模型',
   cuaground: '屏幕坐标',
   cuaeval: 'CUA 长任务',
+  causal: '因果推断',
+  distill: '知识蒸馏',
+  orchestration: '编排运行时',
 };
