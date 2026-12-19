@@ -6,12 +6,12 @@ export const DEEP_EXTRA3 = {
       a: '工作记忆 = 当前上下文窗口（系统提示 + 最近消息 + 工具结果），按 token 预算裁；情景记忆 = 按时间记录的具体交互与任务轨迹，可回放、可总结；语义记忆 = 从交互里抽取出的事实与偏好（用户画像、领域知识）；程序记忆 = 技能与流程（SKILL.md、工具使用惯例、可复用计划）。四类的写入时机、淘汰策略、评测方式都不同，混在一个向量库里必然互相污染。',
     },
     {
-      q: 'Mem0 和 Letta（MemGPT）的架构差别在哪？',
-      a: 'Mem0 是「抽取式」：每轮对话后让 LLM 抽出事实，做 ADD / UPDATE / DELETE / NOOP，存向量库（可选图），检索时按 user / session / agent 作用域过滤——轻、能嵌进现有应用。Letta 是「OS 式」：上下文里固定 core memory 块（persona / human），溢出走 recall（历史消息）与 archival（向量库），由 agent 自己调工具换页；强在长时程自主，代价是额外的工具调用与延迟。',
+      q: 'Mem0 和 Letta 的架构差别在哪？',
+      a: 'Mem0 v3 是「抽取式」：add() 先查相关旧记忆，再单次 LLM 抽事实，默认 ADD-only（不覆盖旧事实，矛盾并存，纠错显式 update / delete），存 facts + 向量 + 实体。Letta 当前是 MemFS：每个 agent 一个 git-backed 记忆文件系统，agent 用 read / write / edit 改 Markdown，根文件每轮进 prompt，子目录靠索引按需读，每次编辑自动 commit，还能 Dreaming 后台整理。旧的 MemGPT core blocks / recall / archival 已是 legacy。五种框架的对照见 C44。',
     },
     {
       q: 'Zep / Graphiti 的时序知识图解决什么问题？',
-      a: '把对话与文档抽成实体-关系图，每条边带 valid_at / invalid_at，能回答「当时成立、后来改了」的事实；检索走语义 + BM25 + 图扩展，且检索阶段不调 LLM（省延迟）。适合 CRM、工单、订阅这类状态会变的数据；成本在建图、实体消解与更新，图谱质量差时不如纯向量。',
+      a: '把对话与文档抽成实体-关系图：写入单位是 Episode，LLM 抽实体和事实边，Episode 通过 MENTIONS 边提供 provenance。每条边带四个时间戳——valid_at / invalid_at（事实何时为真）、created_at / expired_at（系统何时记录、标记失效）；新事实与旧矛盾时把旧边标记失效而不是删除，所以能回答「当时成立、后来改了」的问题并做 point-in-time 回溯。检索走语义 + BM25 + 可选图遍历 → RRF → 可选 reranker，检索阶段不调 LLM。适合 CRM、工单、订阅这类状态会变的数据；成本在建图、实体消解与更新。',
     },
     {
       q: '记忆怎么评测？污染怎么防？',

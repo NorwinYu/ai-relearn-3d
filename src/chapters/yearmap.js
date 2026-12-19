@@ -31,7 +31,7 @@ const HISTORY = [
 
 const VIEWS = {
   history: { z: 16.5, ty: -0.05 },
-  agent: { z: 15.6, ty: 0.1, labelX: -4.9, lineX: -4.7, ys: [3.0, 2.42, 1.84, 1.26, 0.68, 0.1, -0.48, -1.06, -1.64, -2.22, -2.8, -3.38, -3.96] },
+  agent: { z: 15.6, ty: 0.1, labelX: -4.9, lineX: -4.7, ys: [3.05, 2.55, 2.05, 1.55, 1.05, 0.55, 0.05, -0.45, -0.95, -1.45, -1.95, -2.45, -2.95, -3.45, -3.95] },
   infra: { z: 11.6, ty: 0, labelX: -4.3, lineX: -4.1, ys: [2.3, 1.15, 0, -1.15, -2.3] },
   classic: { z: 11.5, ty: 0, labelX: -4.1, lineX: -3.9, ys: [1.15, -1.15] },
 };
@@ -212,7 +212,7 @@ export function mount({ stage, controls, legend, hoverEl, onNavigate, onView, ch
     title.position.set(0, topY, 0);
     subtitle.position.set(0, topY - 0.3, 0);
     const labels = {
-      agent: ['Agent 工程：41 章，13 组', '从模型适配到系统与面试'],
+      agent: ['Agent 工程：44 章，15 组', '从模型适配到系统与面试'],
       infra: ['基建与部署：13 章，5 组', '训练、推理引擎、本地部署、生成、数据'],
       classic: ['经典 ML：4 章，2 组', '偏差-方差、树与集成、推荐、时序'],
     };

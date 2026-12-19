@@ -39,6 +39,7 @@ export const CURRICULUM = [
       { label: '决策模型', ids: ['jev'] },
       { label: 'Computer Use', ids: ['cuaground', 'cuaeval'] },
       { label: '编排运行时', ids: ['orchestration'] },
+      { label: 'Memory 框架', ids: ['memframes'] },
     ],
   },
   {
@@ -147,4 +148,5 @@ export const SHORT = {
   causal: '因果推断',
   distill: '知识蒸馏',
   orchestration: '编排运行时',
+  memframes: 'Memory 框架',
 };

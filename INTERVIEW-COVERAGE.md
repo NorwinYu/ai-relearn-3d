@@ -1,7 +1,20 @@
-# Agent 工程师面试覆盖审计（2026-11 · 86 章）
+# Agent 工程师面试覆盖审计（2026-11 · 87 章）
 
-> 不存在官方「TOP 1000」。本次抽样 2026 年 5–6 月的大厂面经汇总，去重后归并为 **126 个知识点**，逐条对照当前 86 章（初版按 70 章统计，缺口已在 v2–v5 补齐）。
+> 不存在官方「TOP 1000」。本次抽样 2026 年 5–6 月的大厂面经汇总，去重后归并为 **126 个知识点**，逐条对照当前 87 章（初版按 70 章统计，缺口已在 v2–v5 补齐）。
 > 来源：65 题全栈（阿里云，2026-06）、27 道大厂真题（腾讯云，2026-05）、llm-master、ai-better、agent-interview。
+
+## v22 更新（87 章，Memory 框架）
+
+新增 **C44 Memory 框架解剖：五种实现，五条写路径**（据 `agent-memory-frameworks` 的 2026-12-19 文档快照）：
+
+- **Mem0 v3**：pipeline 抽取 + ADD-only（不覆盖旧事实）；SQL facts source of truth + Vector DB + Entity store；Platform 四路融合（semantic / BM25 / entity / temporal），top_k 10、threshold 0.1、rerank 关；Platform Graph Memory 不是 typed relation。
+- **Zep / Graphiti**：Episode → 实体 / 事实边（MENTIONS provenance）；四个时间戳（valid_at / invalid_at / created_at / expired_at）；失效不删除；RRF + 可选 rerank；Zep v4 get_context 默认 2500 字符、最大 50000；Graphiti 开源、Zep 托管。
+- **Letta MemFS**：git-backed 记忆文件系统，agent 用 read / write / edit；根文件每轮进 prompt，子目录 MEMORY.md 只给索引（progressive disclosure）；自动 commit、共享 repo、Dreaming 后台整理；MemGPT core blocks 已 legacy。
+- **LangMem + LangGraph**：thread state + checkpointer 与跨 thread BaseStore；semantic / episodic / procedural；hot path vs background；memory manager 的 add / update / delete / consolidate。
+- **Anthropic Memory Tool + Context Editing**：客户端文件工具（memory_20250818，App 在 /memories 执行）与服务端会话裁剪（clear_tool_uses / clear_thinking）分开；安全坑：path traversal / symlink / 持久化注入。
+- 同步修正了 C11 与旧 deep 答案里 Letta / Zep / Mem0 的过时描述，对比表更新为 2026-12 状态。
+
+**复算口径不变**：Memory 框架属能力面补强，不计入 126 个抽样点的覆盖比例。
 
 ## v21 更新（86 章，编排运行时）
 

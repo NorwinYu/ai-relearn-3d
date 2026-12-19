@@ -38,6 +38,7 @@ export const TENSORS = {
   jev: ['state [L]', 'questions [Q]', 'p [Q,K]'],
   cuaground: ['screen [H,W,3]', 'shot [h,w,3]', 'coord [x,y]'],
   cuaeval: ['steps [T]', 'p [T]', 'cost [$]'],
+  memframes: ['events [T]', 'facts [N]', 'hits [k]'],
   agent: ['history [T,d]'],
   objectives: ['logits [B,L,V]'],
   position: ['q,k [n,d/2]'],

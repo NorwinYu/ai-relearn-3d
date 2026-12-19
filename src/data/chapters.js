@@ -43,6 +43,7 @@ import { CUA2_CHAPTERS } from './chapters.cua2.js';
 import { CAUSAL_CHAPTERS } from './chapters.causal.js';
 import { DISTILL_CHAPTERS } from './chapters.distill.js';
 import { ORCH_CHAPTERS } from './chapters.orchestration.js';
+import { MEMFRAMES_CHAPTERS } from './chapters.memframes.js';
 
 export const TRACKS = [
   { id: '0', name: '入口', hint: '先看全貌' },
@@ -78,7 +79,7 @@ const RAW_CHAPTERS = [
       { v: '2025', l: '推理模型 + Agent' },
     ],
     mechanism: [
-      '四个视图：历史主线（A/B 按年份）、Agent 工程（C 42 章 13 组）、基建（D 13 章 5 组）、经典 ML 与因果（E 5 章）。',
+      '四个视图：历史主线（A/B 按年份）、Agent 工程（C 44 章 15 组）、基建（D 13 章 5 组）、经典 ML 与因果（E 5 章）。',
       '1943–1969：从阈值神经元到感知机。单层线性模型的边界被 XOR 击穿，神经网络第一次入冬。',
       '1986：反向传播让多层网络可训练，「表示」可以由数据自己学出来。',
       '2012：AlexNet 用 GPU + 120 万张图证明——规模本身就是方法。',
@@ -1551,11 +1552,12 @@ raise BudgetExceeded("超过最大步数，请人工介入")`,
       '检索：向量 + BM25 + 图扩展，按 user / session / agent 作用域过滤，相关性与新近度加权取 top-k；检索质量决定回忆上限。',
       '冲突：来源（用户显式 > 推断）> 时间（新 > 旧）> 置信度；保留 valid_at 与版本链，冲突时并存并标注，不静默覆盖。',
       '遗忘：TTL、容量上限、同主题合并；删除要软删 + 级联清理索引与缓存。没有淘汰策略，记忆库三个月就成垃圾场。',
-      '实现路线：Mem0 抽取式事实库、Letta（MemGPT）core + recall + archival 换页、Zep / Graphiti 时序知识图；选型看状态是否频繁变化、是否要 agent 自己管理记忆。',
+      '实现路线（2026-12）：Mem0 v3 抽取式事实库（ADD-only）、Letta 当前是 git-backed MemFS（旧 MemGPT core / recall / archival 已 legacy）、Zep / Graphiti 时序知识图、LangMem + LangGraph 的 toolkit、Anthropic 的客户端文件工具；五种实现的写入 / 存储 / 读取 / 更新对照见 C44。',
     ],
     agent: {
       title: '和 agent 的关系',
       body: '记忆质量看三件事：该记的记住、用户改口能更新、无关事实不打扰。评测用多轮脚本回放，检查关键事实在 N 轮后仍可达、旧事实不再被检索；RAG 与 MCP 分别看 C17 / C14。',
+      link: { to: 'memframes', label: '看 C44：五种 Memory 框架的实现' },
     },
     code: {
       label: '写入、检索、遗忘',
@@ -1596,7 +1598,7 @@ store.merge_similar(threshold=0.9)           # 定期合并同主题
 export const chapterById = (id) => CHAPTERS.find((c) => c.id === id);
 export const chapterIndex = (id) => CHAPTERS.findIndex((c) => c.id === id);
 
-RAW_CHAPTERS.push(...AGENT_CHAPTERS, ...AGENT_CHAPTERS_2, ...AGENT_CHAPTERS_3, ...INFRA_CHAPTERS, ...EXTRA_CHAPTERS, ...ML_CHAPTERS, ...MODEL_CHAPTERS, ...GEN_CHAPTERS, ...EXTRA2_CHAPTERS, ...EXTRA3_CHAPTERS, ...EXTRA4_CHAPTERS, ...EXTRA5_CHAPTERS, ...CODING_CHAPTERS, ...ABTEST_CHAPTERS, ...MMRAG_CHAPTERS, ...DECISION_CHAPTERS, ...CUA2_CHAPTERS, ...CAUSAL_CHAPTERS, ...DISTILL_CHAPTERS, ...ORCH_CHAPTERS);
+RAW_CHAPTERS.push(...AGENT_CHAPTERS, ...AGENT_CHAPTERS_2, ...AGENT_CHAPTERS_3, ...INFRA_CHAPTERS, ...EXTRA_CHAPTERS, ...ML_CHAPTERS, ...MODEL_CHAPTERS, ...GEN_CHAPTERS, ...EXTRA2_CHAPTERS, ...EXTRA3_CHAPTERS, ...EXTRA4_CHAPTERS, ...EXTRA5_CHAPTERS, ...CODING_CHAPTERS, ...ABTEST_CHAPTERS, ...MMRAG_CHAPTERS, ...DECISION_CHAPTERS, ...CUA2_CHAPTERS, ...CAUSAL_CHAPTERS, ...DISTILL_CHAPTERS, ...ORCH_CHAPTERS, ...MEMFRAMES_CHAPTERS);
 
 /* 深度层：按 id 挂到章节上（追问 / 推导 / 数值题 / 对比 / 复盘） */
 const ALL_DEEP = {};

@@ -32,6 +32,7 @@ const SCENE_LOADERS = {
   causal: () => import('./chapters/causal.js'),
   distill: () => import('./chapters/distill.js'),
   orchestration: () => import('./chapters/orchestration.js'),
+  memframes: () => import('./chapters/memframes.js'),
   patterns: () => import('./chapters/patterns.js'),
   agent: () => import('./chapters/agent.js'),
   tools: () => import('./chapters/tools.js'),

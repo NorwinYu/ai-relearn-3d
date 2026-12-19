@@ -3,7 +3,7 @@
 把「深度学习 → 大模型 → Agent 工程」做成可以亲手拨动的三维图解。
 面向 NLP / 后端背景、正在转向 AI Agent 开发的工程师：每个知识点都有可交互场景、可算的数字和能带进面试的取舍。
 
-[![chapters](https://img.shields.io/badge/chapters-83-2f5b8f?style=flat-square)](docs/CHAPTERS.md)
+[![chapters](https://img.shields.io/badge/chapters-87-2f5b8f?style=flat-square)](docs/CHAPTERS.md)
 [![code](https://img.shields.io/badge/code-MIT-3d7a52?style=flat-square)](LICENSE)
 [![content](https://img.shields.io/badge/content-CC%20BY--NC%204.0-bf4327?style=flat-square)](LICENSE-CONTENT)
 
@@ -16,17 +16,17 @@
 不是又一份笔记合集，而是一套**可操作的 3D 图解**：
 
 - 拖参数、切模式、点节点，右侧同步给出机制、数字、对比、追问与代码
-- 覆盖 86 章：从感知机 / 反向传播，到 Transformer、MoE、RAG、Agent 协议、CUA、蒸馏、因果推断、编排运行时、推理服务与本地部署
+- 覆盖 87 章：从感知机 / 反向传播，到 Transformer、MoE、RAG、Agent 协议、CUA、蒸馏、因果推断、编排运行时、Memory 框架（Mem0 / Zep / Letta / LangMem / Anthropic）、推理服务与本地部署
 - 每章都有「一句话直觉 → 关键数字 → 机制拆解 → 深度追问 → 算一题 → 横向对比 → 事故复盘」的固定结构
 
 适合用来复习、准备 Agent 岗面试，或给团队做内部分享。
 
 ## 特性
 
-- **83 个场景，全部可交互**：没有占位图；每个场景至少有一个连续参数和一个结构开关
+- **87 个场景，全部可交互**：没有占位图；每个场景至少有一个连续参数和一个结构开关
 - **论文式结构图**：LeNet / ResNet / LSTM / Transformer / GPT / ViT 带张量形状与残差标注
-- **深度层**：390 个追问、50 张对比表、28 道算题、6 个推导、7 个事故复盘
-- **Agent 工程主线**：RAG、记忆、协议（MCP / A2A v1.0）、沙箱、CUA、长任务、评测、成本与可靠性
+- **深度层**：433 个追问、54 张对比表、32 道算题、6 个推导、7 个事故复盘
+- **Agent 工程主线**：RAG、记忆与五种 Memory 框架、协议（MCP / A2A v1.0）、沙箱、CUA、长任务、评测、成本与可靠性
 - **可深链**：`#memory`、`#map/agent`、`#codingagents/run`，可直接分享到某一章 / 某个视图
 - **手机可用**：单列布局、标签自动回推、竖向年表；桌面与手机都有版式审计脚本
 
@@ -59,9 +59,9 @@ npm run preview:lan # 局域网访问（0.0.0.0:4173）
 | 入口 | 年表星图（历史 / Agent / 基建 / 经典 ML 四视图） | 1 |
 | A | 深度学习骨架：感知机、反向传播、CNN/RNN/LSTM、词向量、seq2seq、GNN | 10 |
 | B | 模型与架构：Attention、位置编码、Scaling、MoE、多模态、长上下文、模型全景 | 14 |
-| C | Agent 工程：范式、工具、上下文、记忆、协议、RAG、沙箱、CUA、评测、成本、系统设计 | 41 |
+| C | Agent 工程：范式、工具、上下文、记忆、协议、RAG、沙箱、CUA、评测、成本、系统设计 | 44 |
 | D | 基建与部署：训练、推理引擎、本地部署、生成模型、数据与生态 | 13 |
-| E | 经典 ML 与应用：偏差-方差、树与集成、推荐、时间序列 | 4 |
+| E | 经典 ML 与应用：偏差-方差、树与集成、推荐、时间序列、因果推断 | 5 |
 
 完整清单见 **[docs/CHAPTERS.md](docs/CHAPTERS.md)**。
 
@@ -110,7 +110,7 @@ npm run audit:layout         # 1280×900
 npm run audit:layout:mobile  # 390×844
 ```
 
-当前结果：83 章基线在 1280×900 / 1600×1000 下 **0 标签越界、0 console error**；手机 390×844 下 **0 越界**（仅 3 个密排场景提示标签重叠，已在已知限制中记录）。新增 C6 / E5 两章后尚未重跑标签审计。
+当前结果：87 章在 1280×900 / 1600×1000 下 **0 标签越界、0 console error**；手机 390×844 下 **0 越界、0 console error**（仅 B1 Attention / B14 模型全景 / C37 Coding Agent 三个密排场景有标签重叠提示，已记录为已知限制）。
 
 ## 版权与免责
 
